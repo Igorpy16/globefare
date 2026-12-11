@@ -1,0 +1,4 @@
+origin_iata,destination_iata,airline_iata,price,currency,stops,via,duration_min,cabin,fare_family,baggage,departure_month
+GRU,LIS,TP,3899.90,BRL,0,,615,economy,promo,Somente bagagem de mão (10 kg),2027-05
+GRU,NRT,EK,9890.00,BRL,1,DXB,1650,economy,promo,Bagagem de mão + 1 mala de 23 kg,2027-05
+JFK,CDG,AF,389.00,USD,0,,445,economy,promo,Somente bagagem de mão (10 kg),2027-03

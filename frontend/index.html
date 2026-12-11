@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GlobeFare — tarifas aéreas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- globe.gl (MIT, open-source) via CDN gratuito -->
+  <script src="https://unpkg.com/globe.gl@2"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- ============================== coluna esquerda -->
+    <aside class="side">
+      <header class="mast">
+        <div class="mast-row">
+          <h1 class="wordmark">GlobeFare</h1>
+          <span class="mono dim">Nº 01 · 2027</span>
+        </div>
+        <p class="mono dim small">Tarifas ida e volta · classe econômica</p>
+      </header>
+
+      <section class="block">
+        <h2 class="block-title"><span>01</span>Origem</h2>
+        <div class="combo">
+          <input id="originSearch" class="field" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="País, cidade ou código IATA" />
+          <ul id="originList" class="combo-list" hidden></ul>
+        </div>
+        <div id="originCard" class="origin-card"></div>
+      </section>
+
+      <section class="block">
+        <h2 class="block-title"><span>02</span>Filtros</h2>
+
+        <div class="row">
+          <div class="row-head"><span class="label">Orçamento</span><span id="maxPriceLabel" class="mono">sem limite</span></div>
+          <input id="maxPrice" type="range" min="0" max="100" step="1" value="100" />
+        </div>
+
+        <div class="row">
+          <div class="row-head"><span class="label">Escalas</span></div>
+          <div class="seg" id="stopsSeg">
+            <button data-v="" class="on">Todas</button>
+            <button data-v="0">Direto</button>
+            <button data-v="1">≤ 1</button>
+            <button data-v="2">≤ 2</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="row-head"><span class="label">Mês de embarque</span><span id="monthLabel" class="mono dim">todos</span></div>
+          <div class="months" id="monthsSeg"></div>
+        </div>
+
+        <div class="row">
+          <div class="row-head"><span class="label">Moeda</span></div>
+          <select id="currency" class="field"></select>
+        </div>
+      </section>
+
+      <section class="block grow">
+        <h2 class="block-title"><span>03</span>Destinos <em id="destCount" class="mono dim"></em></h2>
+        <input id="destFilter" class="field" type="text" placeholder="Filtrar lista" spellcheck="false" />
+        <ol id="destList" class="board"></ol>
+      </section>
+    </aside>
+
+    <!-- ============================== globo -->
+    <main class="stage">
+      <div id="globe"></div>
+      <div class="stage-top">
+        <div id="readout" class="mono small readout"></div>
+        <button id="resetView" class="btn">Resetar visão ↺</button>
+      </div>
+      <div class="stage-bottom">
+        <div class="scale">
+          <span class="label">Escala de preço</span>
+          <div class="scale-bar">
+            <i style="--c:#ffffff"></i><i style="--c:#b8b8b8"></i><i style="--c:#7a7a7a"></i><i style="--c:#454545"></i>
+          </div>
+          <div id="scaleTicks" class="scale-ticks mono"></div>
+        </div>
+        <div id="status" class="mono small status"></div>
+      </div>
+    </main>
+
+    <!-- ============================== painel do destino -->
+    <aside id="detail" class="detail" hidden>
+      <button id="closePanel" class="close mono" title="Fechar (Esc)">Fechar ✕</button>
+      <div id="detailContent"></div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
