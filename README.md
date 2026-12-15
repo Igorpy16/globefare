@@ -1,5 +1,7 @@
 # GlobeFare
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white) [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg?style=flat-square)](LICENSE)
+
 Visualização interativa de custos de passagens aéreas em um **globo terrestre 3D**.
 Backend em **Python (FastAPI + SQLAlchemy + Pydantic)**, banco **SQLite** local (ou PostgreSQL gratuito via `DATABASE_URL`) e frontend com **globe.gl** (open-source, MIT).
 
@@ -26,6 +28,7 @@ Usa o Edge/Chrome já instalado via Playwright.
 
 ```
 globefare/
+├── LICENSE
 ├── requirements.txt
 ├── .env.example             # DATABASE_URL opcional (Neon/Supabase)
 ├── data/
@@ -48,12 +51,29 @@ globefare/
     └── capture_demo.py      # gera as imagens de docs/ (Playwright + Pillow)
 ```
 
-## Como rodar (Windows / PowerShell)
+## Como rodar
+
+Precisa de Python 3.10+ e Git.
+
+**Windows (PowerShell)**
 
 ```powershell
+git clone https://github.com/Igorpy16/globefare.git
 cd globefare
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+cd backend
+uvicorn app.main:app --reload --port 8000
+```
+
+**Linux / macOS**
+
+```bash
+git clone https://github.com/Igorpy16/globefare.git
+cd globefare
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 cd backend
 uvicorn app.main:app --reload --port 8000
@@ -64,8 +84,6 @@ Documentação interativa da API: **http://localhost:8000/docs**.
 
 No primeiro start o banco `backend/globefare.db` é criado e populado automaticamente
 (15 países de origem, 50 aeroportos, 31 companhias, ~129 mil tarifas em 12 meses de 2027).
-
-Linux/macOS: troque a ativação por `source .venv/bin/activate`.
 
 ### Comandos do banco
 
@@ -122,3 +140,7 @@ Visual monocromático: o país de origem fica **totalmente branco**, os demais e
 - Fontes IBM Plex Mono e Instrument Serif (Google Fonts, licença OFL).
 - Para usar dados próprios: importe CSV (`--import-csv`) ou envie via `POST /api/offers`.
   Coordenadas de aeroportos podem vir do dataset aberto [OurAirports](https://ourairports.com/data/).
+
+## Licença
+
+Código sob a licença [MIT](LICENSE). As bibliotecas, fontes e mapas usados mantêm as licenças próprias listadas acima.
